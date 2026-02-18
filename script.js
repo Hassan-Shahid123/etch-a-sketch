@@ -4,7 +4,7 @@ function setGrid() {
     const MAX = 100;
     const containerWidth = 500;
 
-    if(isNaN(input) || input > MAX || input < 1) {
+    if (isNaN(input) || input > MAX || input < 1) {
         input = MAX;
     }
 
@@ -25,7 +25,16 @@ function setGrid() {
         div.style.height = width + 'px';
 
         div.addEventListener('mouseenter', (event) => {
-            event.target.style.backgroundColor = 'black';
+            const pixel = event.target;
+
+            const random1 = Math.floor(Math.random() * 256);
+            const random2 = Math.floor(Math.random() * 256);
+            const random3 = Math.floor(Math.random() * 256);
+            pixel.style.backgroundColor = `rgb(${random1}, ${random2}, ${random3})`;
+
+            if (pixel.style.opacity < 1) {
+                pixel.style.opacity = Number(pixel.style.opacity) + 0.1;
+            }
         })
 
         container.appendChild(div);
